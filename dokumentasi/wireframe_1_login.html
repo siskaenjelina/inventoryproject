@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wireframe - Halaman Login</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .wireframe-container {
+            background: white;
+            border: 2px solid #333;
+            width: 1200px;
+            height: 700px;
+            display: flex;
+            position: relative;
+        }
+        .left-side {
+            width: 50%;
+            background: linear-gradient(135deg, #e0e0e0 0%, #cfcfcf 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            position: relative;
+        }
+        .logo-placeholder {
+            width: 120px;
+            height: 120px;
+            background: #999;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: white;
+            margin-bottom: 30px;
+        }
+        .brand-title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .brand-subtitle {
+            font-size: 16px;
+            color: #666;
+            text-align: center;
+            line-height: 1.6;
+        }
+        .decoration-circle {
+            position: absolute;
+            border: 2px solid #999;
+            border-radius: 50%;
+        }
+        .circle-1 {
+            width: 150px;
+            height: 150px;
+            top: 50px;
+            left: 50px;
+            opacity: 0.3;
+        }
+        .circle-2 {
+            width: 100px;
+            height: 100px;
+            bottom: 80px;
+            right: 80px;
+            opacity: 0.3;
+        }
+        .right-side {
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 60px;
+        }
+        .login-header {
+            margin-bottom: 40px;
+        }
+        .login-header h2 {
+            font-size: 28px;
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+        .login-header p {
+            font-size: 14px;
+            color: #666;
+            margin: 0;
+        }
+        .form-group {
+            margin-bottom: 25px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        .input-field {
+            width: 100%;
+            height: 50px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 0 15px 0 45px;
+            font-size: 14px;
+            box-sizing: border-box;
+            position: relative;
+            background: white;
+        }
+        .input-wrapper {
+            position: relative;
+        }
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            font-size: 18px;
+        }
+        .btn-login {
+            width: 100%;
+            height: 50px;
+            background: #333;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .login-footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 12px;
+            color: #999;
+        }
+        .wireframe-label {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: white;
+            padding: 5px 10px;
+            border: 1px solid #333;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .caption {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <div class="wireframe-container">
+            <div class="wireframe-label">Wireframe 3.1 - Halaman Login</div>
+            
+            <div class="left-side">
+                <div class="logo-placeholder">📦</div>
+                <div class="brand-title">SISKA MAJU MOTOR</div>
+                <div class="brand-subtitle" style="font-weight: 600; color: rgba(255,255,255,0.85); font-size: 0.95rem; margin-top: 0.5rem;">Smart Inventory, Better Control.</div>
+                
+                <div class="decoration-circle circle-1"></div>
+                <div class="decoration-circle circle-2"></div>
+            </div>
+            
+            <div class="right-side">
+                <div class="login-header">
+                    <h2>Welcome back!</h2>
+                    <p>Silakan masuk ke akun admin Anda.</p>
+                </div>
+                
+                <form>
+                    <div class="form-group">
+                        <label>Username</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">👤</span>
+                            <div class="input-field" style="display: flex; align-items: center; color: #999; padding-left: 45px;">
+                                admin
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Password</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">🔒</span>
+                            <div class="input-field" style="display: flex; align-items: center; color: #999; padding-left: 45px;">
+                                ••••••••
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="button" class="btn-login">Login Sekarang</button>
+                </form>
+                
+                <div class="login-footer">
+                    <p>Aplikasi Persediaan © 2026 Siska Maju Motor</p>
+                </div>
+            </div>
+        </div>
+        
+        <p class="caption">Gambar 3.1 Rancangan Antarmuka Halaman Login</p>
+    </div>
+</body>
+</html>

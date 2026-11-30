@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabel 2.5 Notasi Entity Relationship Diagram (ERD)</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 12pt;
+            line-height: 1.5;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background: white;
+        }
+        h3 {
+            text-align: center;
+            font-size: 12pt;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #000;
+            padding: 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background-color: #f0f0f0;
+            font-weight: bold;
+            text-align: center;
+        }
+        .col-no {
+            width: 8%;
+            text-align: center;
+        }
+        .col-simbol {
+            width: 20%;
+            text-align: center;
+        }
+        .col-nama {
+            width: 25%;
+        }
+        .col-keterangan {
+            width: 47%;
+        }
+        .caption {
+            text-align: center;
+            font-style: italic;
+            margin-top: 10px;
+            font-size: 11pt;
+        }
+    </style>
+</head>
+<body>
+    <h3>Tabel 2.5 Notasi Entity Relationship Diagram (ERD)</h3>
+    
+    <table>
+        <thead>
+            <tr>
+                <th class="col-no">No</th>
+                <th class="col-simbol">Simbol</th>
+                <th class="col-nama">Nama Notasi</th>
+                <th class="col-keterangan">Keterangan</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="col-no">1</td>
+                <td class="col-simbol">
+                    <svg width="110" height="50">
+                        <rect x="5" y="10" width="100" height="30" fill="white" stroke="black" stroke-width="2"/>
+                        <text x="55" y="30" text-anchor="middle" font-size="11" font-family="Arial" font-weight="bold">Entity</text>
+                    </svg>
+                </td>
+                <td class="col-nama"><i>Entity</i></td>
+                <td class="col-keterangan">Menggambarkan objek atau tabel utama dalam database yang menyimpan data. Contoh: User, Sparepart, Transaksi. Digambarkan dengan persegi panjang.</td>
+            </tr>
+            <tr>
+                <td class="col-no">2</td>
+                <td class="col-simbol">
+                    <svg width="80" height="80">
+                        <polygon points="40,10 70,40 40,70 10,40" fill="white" stroke="black" stroke-width="2"/>
+                        <text x="40" y="43" text-anchor="middle" font-size="9" font-family="Arial" font-weight="bold">Memiliki</text>
+                    </svg>
+                </td>
+                <td class="col-nama"><i>Relationship</i></td>
+                <td class="col-keterangan">Menggambarkan hubungan atau relasi antara dua entitas. Biasanya berupa kata kerja yang menjelaskan jenis hubungan. Digambarkan dengan belah ketupat.</td>
+            </tr>
+            <tr>
+                <td class="col-no">3</td>
+                <td class="col-simbol">
+                    <svg width="90" height="50">
+                        <ellipse cx="45" cy="25" rx="40" ry="18" fill="white" stroke="black" stroke-width="2"/>
+                        <text x="45" y="30" text-anchor="middle" font-size="9" font-family="Arial">atribut</text>
+                    </svg>
+                </td>
+                <td class="col-nama"><i>Attribute</i></td>
+                <td class="col-keterangan">Menggambarkan properti atau karakteristik dari suatu entitas. Contoh: id, nama, harga, stok. Digambarkan dengan oval atau elips.</td>
+            </tr>
+            <tr>
+                <td class="col-no">4</td>
+                <td class="col-simbol">
+                    <svg width="90" height="50">
+                        <ellipse cx="45" cy="25" rx="40" ry="18" fill="white" stroke="black" stroke-width="2"/>
+                        <text x="45" y="30" text-anchor="middle" font-size="9" font-family="Arial" text-decoration="underline" font-weight="bold">id</text>
+                    </svg>
+                </td>
+                <td class="col-nama"><i>Primary Key</i></td>
+                <td class="col-keterangan">Atribut yang berfungsi sebagai identitas unik untuk setiap record dalam entitas. Digambarkan dengan oval dan nama atribut digarisbawahi.</td>
+            </tr>
+            <tr>
+                <td class="col-no">5</td>
+                <td class="col-simbol">
+                    <svg width="90" height="50">
+                        <ellipse cx="45" cy="25" rx="40" ry="18" fill="white" stroke="black" stroke-width="2"/>
+                        <ellipse cx="45" cy="25" rx="35" ry="13" fill="white" stroke="black" stroke-width="2"/>
+                        <text x="45" y="29" text-anchor="middle" font-size="8" font-family="Arial">multi</text>
+                    </svg>
+                </td>
+                <td class="col-nama"><i>Multi-valued Attribute</i></td>
+                <td class="col-keterangan">Atribut yang dapat memiliki lebih dari satu nilai untuk satu entitas. Digambarkan dengan oval ganda.</td>
+            </tr>
+            <tr>
+                <td class="col-no">6</td>
+                <td class="col-simbol">
+                    <svg width="90" height="50">
+                        <ellipse cx="45" cy="25" rx="40" ry="18" fill="white" stroke="black" stroke-width="1" stroke-dasharray="5,3"/>
+                        <text x="45" y="30" text-anchor="middle" font-size="9" font-family="Arial">derived</text>
+                    </svg>
+                </td>
+                <td class="col-nama"><i>Derived Attribute</i></td>
+                <td class="col-keterangan">Atribut yang nilainya dihitung atau diturunkan dari atribut lain. Contoh: umur (dihitung dari tanggal lahir). Digambarkan dengan oval putus-putus.</td>
+            </tr>
+            <tr>
+                <td class="col-no">7</td>
+                <td class="col-simbol">
+                    <svg width="100" height="30">
+                        <line x1="10" y1="15" x2="90" y2="15" stroke="black" stroke-width="2"/>
+                        <text x="25" y="12" text-anchor="middle" font-size="10" font-family="Arial" font-weight="bold">1</text>
+                        <text x="75" y="12" text-anchor="middle" font-size="10" font-family="Arial" font-weight="bold">N</text>
+                    </svg>
+                </td>
+                <td class="col-nama"><i>Cardinality</i></td>
+                <td class="col-keterangan">Menunjukkan jumlah entitas yang dapat berpartisipasi dalam suatu relasi:<br>
+                <b>1</b> = satu<br>
+                <b>N</b> atau <b>M</b> = banyak (one-to-many, many-to-many)</td>
+            </tr>
+            <tr>
+                <td class="col-no">8</td>
+                <td class="col-simbol">
+                    <div style="font-family: monospace; font-size: 11pt; line-height: 1.8;">
+                        <b>1 : 1</b> One-to-One<br>
+                        <b>1 : N</b> One-to-Many<br>
+                        <b>M : N</b> Many-to-Many
+                    </div>
+                </td>
+                <td class="col-nama"><i>Relationship Type</i></td>
+                <td class="col-keterangan">Tipe hubungan antar entitas:<br>
+                <b>1:1</b> Satu entitas berhubungan dengan satu entitas lain<br>
+                <b>1:N</b> Satu entitas berhubungan dengan banyak entitas lain<br>
+                <b>M:N</b> Banyak entitas berhubungan dengan banyak entitas lain</td>
+            </tr>
+            <tr>
+                <td class="col-no">9</td>
+                <td class="col-simbol">
+                    <svg width="100" height="30">
+                        <line x1="10" y1="15" x2="90" y2="15" stroke="black" stroke-width="3"/>
+                    </svg>
+                </td>
+                <td class="col-nama"><i>Total Participation</i></td>
+                <td class="col-keterangan">Menunjukkan bahwa semua instance dari suatu entitas harus berpartisipasi dalam relasi (wajib). Digambarkan dengan garis ganda atau tebal.</td>
+            </tr>
+            <tr>
+                <td class="col-no">10</td>
+                <td class="col-simbol">
+                    <svg width="100" height="30">
+                        <line x1="10" y1="15" x2="90" y2="15" stroke="black" stroke-width="2"/>
+                    </svg>
+                </td>
+                <td class="col-nama"><i>Partial Participation</i></td>
+                <td class="col-keterangan">Menunjukkan bahwa tidak semua instance dari entitas harus berpartisipasi dalam relasi (opsional). Digambarkan dengan garis tunggal.</td>
+            </tr>
+            <tr>
+                <td class="col-no">11</td>
+                <td class="col-simbol">
+                    <svg width="110" height="50">
+                        <rect x="5" y="10" width="100" height="30" fill="white" stroke="black" stroke-width="2"/>
+                        <rect x="10" y="15" width="90" height="20" fill="white" stroke="black" stroke-width="2"/>
+                        <text x="55" y="29" text-anchor="middle" font-size="9" font-family="Arial" font-weight="bold">Weak Entity</text>
+                    </svg>
+                </td>
+                <td class="col-nama"><i>Weak Entity</i></td>
+                <td class="col-keterangan">Entitas yang keberadaannya bergantung pada entitas lain dan tidak memiliki <i>primary key</i> sendiri. Digambarkan dengan persegi panjang ganda.</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <p class="caption">Sumber: Hasil Analisis (2024)</p>
+</body>
+</html>

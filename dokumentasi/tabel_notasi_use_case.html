@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabel 2.1 Notasi Use Case Diagram</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 12pt;
+            line-height: 1.5;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background: white;
+        }
+        h3 {
+            text-align: center;
+            font-size: 12pt;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #000;
+            padding: 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background-color: #f0f0f0;
+            font-weight: bold;
+            text-align: center;
+        }
+        .col-no {
+            width: 8%;
+            text-align: center;
+        }
+        .col-simbol {
+            width: 20%;
+            text-align: center;
+        }
+        .col-nama {
+            width: 25%;
+        }
+        .col-keterangan {
+            width: 47%;
+        }
+        .simbol-img {
+            font-size: 24pt;
+            margin: 10px 0;
+        }
+        .caption {
+            text-align: center;
+            font-style: italic;
+            margin-top: 10px;
+            font-size: 11pt;
+        }
+        
+        /* Simbol SVG untuk notasi */
+        .use-case-oval {
+            display: inline-block;
+            width: 100px;
+            height: 50px;
+            border: 2px solid #000;
+            border-radius: 50%;
+            line-height: 50px;
+            text-align: center;
+            font-size: 9pt;
+        }
+        .actor-stick {
+            width: 40px;
+            height: 60px;
+            margin: 0 auto;
+        }
+        .system-boundary {
+            display: inline-block;
+            width: 100px;
+            height: 60px;
+            border: 2px solid #000;
+            line-height: 60px;
+            text-align: center;
+            font-size: 9pt;
+        }
+    </style>
+</head>
+<body>
+    <h3>Tabel 2.1 Notasi Use Case Diagram</h3>
+    
+    <table>
+        <thead>
+            <tr>
+                <th class="col-no">No</th>
+                <th class="col-simbol">Simbol</th>
+                <th class="col-nama">Nama Notasi</th>
+                <th class="col-keterangan">Keterangan</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="col-no">1</td>
+                <td class="col-simbol">
+                    <div class="use-case-oval">Use Case</div>
+                </td>
+                <td class="col-nama"><i>Use Case</i></td>
+                <td class="col-keterangan">Menggambarkan fungsionalitas atau layanan yang disediakan oleh sistem kepada pengguna. Digambarkan dengan bentuk oval/elips.</td>
+            </tr>
+            <tr>
+                <td class="col-no">2</td>
+                <td class="col-simbol">
+                    <svg class="actor-stick" viewBox="0 0 40 60">
+                        <circle cx="20" cy="8" r="6" fill="none" stroke="black" stroke-width="2"/>
+                        <line x1="20" y1="14" x2="20" y2="35" stroke="black" stroke-width="2"/>
+                        <line x1="20" y1="20" x2="8" y2="30" stroke="black" stroke-width="2"/>
+                        <line x1="20" y1="20" x2="32" y2="30" stroke="black" stroke-width="2"/>
+                        <line x1="20" y1="35" x2="8" y2="50" stroke="black" stroke-width="2"/>
+                        <line x1="20" y1="35" x2="32" y2="50" stroke="black" stroke-width="2"/>
+                    </svg>
+                </td>
+                <td class="col-nama"><i>Actor</i></td>
+                <td class="col-keterangan">Menggambarkan pengguna atau sistem eksternal yang berinteraksi dengan sistem. Digambarkan dengan <i>stick figure</i> (orang).</td>
+            </tr>
+            <tr>
+                <td class="col-no">3</td>
+                <td class="col-simbol">
+                    <svg width="100" height="30">
+                        <line x1="10" y1="15" x2="90" y2="15" stroke="black" stroke-width="2"/>
+                        <polygon points="85,10 90,15 85,20" fill="black"/>
+                    </svg>
+                </td>
+                <td class="col-nama"><i>Association</i></td>
+                <td class="col-keterangan">Menggambarkan hubungan komunikasi antara <i>actor</i> dengan <i>use case</i>. Digambarkan dengan garis lurus.</td>
+            </tr>
+            <tr>
+                <td class="col-no">4</td>
+                <td class="col-simbol">
+                    <svg width="100" height="30">
+                        <line x1="10" y1="15" x2="90" y2="15" stroke="black" stroke-width="1" stroke-dasharray="5,5"/>
+                        <polygon points="85,10 90,15 85,20" fill="none" stroke="black" stroke-width="1"/>
+                        <text x="30" y="12" font-size="8">«include»</text>
+                    </svg>
+                </td>
+                <td class="col-nama"><i>Include</i></td>
+                <td class="col-keterangan">Menunjukkan bahwa suatu <i>use case</i> selalu memanggil/menyertakan <i>use case</i> lain sebagai bagian dari prosesnya. Digambarkan dengan garis putus-putus dan panah terbuka dengan label <b>«include»</b>.</td>
+            </tr>
+            <tr>
+                <td class="col-no">5</td>
+                <td class="col-simbol">
+                    <svg width="100" height="30">
+                        <line x1="10" y1="15" x2="90" y2="15" stroke="black" stroke-width="1" stroke-dasharray="5,5"/>
+                        <polygon points="85,10 90,15 85,20" fill="none" stroke="black" stroke-width="1"/>
+                        <text x="30" y="12" font-size="8">«extend»</text>
+                    </svg>
+                </td>
+                <td class="col-nama"><i>Extend</i></td>
+                <td class="col-keterangan">Menunjukkan bahwa suatu <i>use case</i> dapat diperluas dengan menambahkan perilaku dari <i>use case</i> lain secara opsional. Digambarkan dengan garis putus-putus dan panah terbuka dengan label <b>«extend»</b>.</td>
+            </tr>
+            <tr>
+                <td class="col-no">6</td>
+                <td class="col-simbol">
+                    <svg width="100" height="40">
+                        <line x1="20" y1="10" x2="80" y2="30" stroke="black" stroke-width="2"/>
+                        <polygon points="70,25 80,30 75,35" fill="white" stroke="black" stroke-width="2"/>
+                    </svg>
+                </td>
+                <td class="col-nama"><i>Generalization</i></td>
+                <td class="col-keterangan">Menggambarkan hubungan pewarisan (<i>inheritance</i>) antara <i>actor</i> atau <i>use case</i>. Digambarkan dengan garis solid dan panah segitiga kosong menuju ke elemen induk.</td>
+            </tr>
+            <tr>
+                <td class="col-no">7</td>
+                <td class="col-simbol">
+                    <div class="system-boundary">Sistem</div>
+                </td>
+                <td class="col-nama"><i>System Boundary</i></td>
+                <td class="col-keterangan">Kotak pembatas yang mengelompokkan <i>use case</i> yang berada dalam lingkup sistem yang sama. Digambarkan dengan persegi panjang.</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <p class="caption">Sumber: Hasil Analisis (2024)</p>
+</body>
+</html>

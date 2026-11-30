@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wireframe - Sistem Inventori Sparepart</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f0f2f5;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+        .subtitle {
+            text-align: center;
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 50px;
+        }
+        .wireframe-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(600px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        .wireframe-item {
+            background: white;
+            border-radius: 0; /* Square corners */
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .wireframe-header {
+            background: #7a7a7a; /* Silver gray */
+            color: white;
+            padding: 20px 25px;
+            font-weight: 600;
+            font-size: 18px;
+            width: 100%;
+        }
+        .wireframe-canvas {
+            padding: 30px;
+            background: #fafafa;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Fixed Wireframe Browser Window Size (14cm x 7cm) - NO BORDER & NO ROUNDED CORNERS */
+        .wf-window {
+            width: 14cm;
+            height: 7cm;
+            background: white;
+            border: none;
+            border-radius: 0; /* Square corners */
+            display: flex;
+            position: relative;
+            overflow: hidden;
+            font-size: 8px;
+            color: #333;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .wf-window * {
+            font-size: inherit;
+        }
+        
+        /* Wireframe Elements - Grayscale & Square Corners */
+        .wf-box {
+            background: white;
+            border: 1px solid #d0d0d0;
+            border-radius: 0;
+            padding: 6px;
+            margin-bottom: 8px;
+        }
+        .wf-row {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+        .wf-button {
+            height: 16px;
+            background: #8b7355; /* Warm brown */
+            border-radius: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 7px;
+            font-weight: 600;
+            padding: 0 6px;
+            cursor: pointer;
+        }
+        .wf-button.outline {
+            background: white;
+            border: 1px solid #8b7355;
+            color: #8b7355;
+        }
+        .wf-input {
+            height: 18px;
+            background: white;
+            border: 1px solid #d0d0d0;
+            border-radius: 0;
+            padding: 0 6px;
+            display: flex;
+            align-items: center;
+            font-size: 7px;
+            color: #777;
+        }
+        .wf-avatar {
+            width: 14px;
+            height: 14px;
+            background: #7a7a7a;
+            border-radius: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 6px;
+        }
+        .wf-logo {
+            width: 32px;
+            height: 32px;
+            background: #8b7355;
+            border-radius: 0;
+            margin: 0 auto 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 12px;
+        }
+        .wf-sidebar {
+            width: 75px;
+            background: #7a7a7a; /* Silver Sidebar Theme */
+            padding: 10px 5px;
+            min-height: 100%;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+        .wf-sidebar-brand {
+            color: white;
+            font-size: 7px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 0 4px;
+        }
+        .wf-sidebar-logo {
+            width: 14px;
+            height: 14px;
+            background: #8a8580;
+            border-radius: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 7px;
+            color: white;
+            font-weight: bold;
+        }
+        .wf-sidebar-group {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 5px;
+            font-weight: bold;
+            letter-spacing: 0.3px;
+            margin: 6px 0 4px 4px;
+        }
+        .wf-nav-item {
+            height: 16px;
+            background: transparent;
+            border-radius: 0;
+            margin-bottom: 2px;
+            display: flex;
+            align-items: center;
+            padding: 0 4px;
+            color: rgba(255, 255, 255, 0.65);
+            font-size: 7px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .wf-nav-item.active {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            font-weight: 600;
+        }
+        .wf-nav-icon {
+            width: 8px;
+            height: 8px;
+            border: 1px solid currentColor;
+            border-radius: 0;
+            margin-right: 4px;
+        }
+        .wf-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .wf-table th,
+        .wf-table td {
+            padding: 4px 6px;
+            border-bottom: 1px solid #e0e0e0;
+            text-align: left;
+            font-size: 7px;
+        }
+        .wf-table th {
+            background: #f5f5f5;
+            font-weight: 600;
+            color: #666;
+            text-transform: uppercase;
+        }
+        .wf-badge {
+            display: inline-block;
+            padding: 1px 4px;
+            border-radius: 0;
+            font-size: 6px;
+            font-weight: 600;
+            line-height: 1;
+        }
+        .wf-badge.warning {
+            background: #e0e0e0;
+            color: #333333;
+            border: 0.5px solid #b0b0b0;
+        }
+        .wf-badge.success {
+            background: #333333;
+            color: #ffffff;
+            border: none;
+        }
+        .wf-badge.danger {
+            background: #ffffff;
+            color: #000000;
+            border: 0.5px solid #000000;
+        }
+        .wf-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 0;
+            padding: 6px;
+            flex: 1;
+        }
+        .wf-stat-value {
+            font-size: 11px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-top: 2px;
+        }
+        .caption-text {
+            text-align: center;
+            font-style: italic;
+            color: #666;
+            font-size: 14px;
+            margin-top: 15px;
+        }
+        .action-box {
+            width: 10px;
+            height: 10px;
+            background: #eee;
+            border: 1px solid #ccc;
+            border-radius: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Wireframe Aplikasi Persediaan Sparepart</h1>
+        <p class="subtitle">Siska Maju Motor - Rancangan Antarmuka Pengguna</p>
+        
+        <div class="wireframe-grid">
+            
+            <!-- WIREFRAME 1: LOGIN -->
+            <div class="wireframe-item" style="grid-column: span 2;">
+                <div class="wireframe-header">1. Halaman Login</div>
+                <div class="wireframe-canvas">
+                    <div class="wf-window">
+                        <!-- Left Side: Branding / Logo -->
+                        <div style="flex: 1; background: #7a7a7a; padding: 15px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: white;">
+                            <div class="wf-logo" style="background: #8a8580; border-radius: 0;">SM</div>
+                            <h2 style="font-size: 11px; font-weight: bold; margin-bottom: 4px; color: white;">SISKA MAJU MOTOR</h2>
+                            <p style="font-size: 6.5px; color: rgba(255,255,255,0.85); font-weight: 600; margin-top: 2px;">Smart Inventory, Better Control.</p>
+                        </div>
+                        <!-- Right Side: Login Form -->
+                        <div style="flex: 1; padding: 20px 25px; display: flex; flex-direction: column; justify-content: center;">
+                            <h3 style="font-size: 12px; font-weight: 700; margin-bottom: 2px; color: #3a3632;">Welcome back!</h3>
+                            <p style="font-size: 7px; color: #666; margin-bottom: 12px;">Silakan masuk ke akun admin Anda.</p>
+                            
+                            <div style="margin-bottom: 8px;">
+                                <label style="display: block; font-size: 7px; font-weight: bold; margin-bottom: 3px; color: #555;">Username</label>
+                                <div class="wf-input">👤 admin</div>
+                            </div>
+                            
+                            <div style="margin-bottom: 12px;">
+                                <label style="display: block; font-size: 7px; font-weight: bold; margin-bottom: 3px; color: #555;">Password</label>
+                                <div class="wf-input">🔒 ••••••••</div>
+                            </div>
+                            
+                            <div class="wf-button" style="background: #8b7355; height: 20px;">Login Sekarang</div>
+                            
+                            <p style="font-size: 6px; color: #999; text-align: center; margin-top: 12px;">Aplikasi Persediaan &copy; 2026 Siska Maju Motor</p>
+                        </div>
+                    </div>
+                    <p class="caption-text">Gambar 3.1 Rancangan Halaman Login</p>
+                </div>
+            </div>
+            
+            <!-- WIREFRAME 2: DASHBOARD -->
+            <div class="wireframe-item" style="grid-column: span 2;">
+                <div class="wireframe-header">2. Dashboard</div>
+                <div class="wireframe-canvas">
+                    <div class="wf-window">
+                        <!-- Sidebar -->
+                        <div class="wf-sidebar">
+                            <div class="wf-sidebar-brand">
+                                <div class="wf-sidebar-logo">SM</div>
+                                <span>Siska Maju</span>
+                            </div>
+                            <div class="wf-sidebar-group">MENU UTAMA</div>
+                            <div class="wf-nav-item active"><div class="wf-nav-icon"></div> Dashboard</div>
+                            <div class="wf-nav-item"><div class="wf-nav-icon"></div> Prediksi Restok</div>
+                            <div class="wf-nav-item"><div class="wf-nav-icon"></div> Laporan</div>
+                            <div class="wf-sidebar-group">MANAJEMEN DATA</div>
+                            <div class="wf-nav-item"><div class="wf-nav-icon"></div> Kategori</div>
+                            <div class="wf-nav-item"><div class="wf-nav-icon"></div> Sparepart</div>
+                            <div class="wf-nav-item"><div class="wf-nav-icon"></div> Transaksi</div>
+                            <div style="flex-grow: 1;"></div>
+                            <div class="wf-nav-item" style="color: #888888;"><div class="wf-nav-icon" style="border-color: #888888;"></div> Keluar</div>
+                        </div>
+                        
+                        <!-- Content Area -->
+                        <div style="flex: 1; background: #f5f5f5; display: flex; flex-direction: column; overflow: hidden;">
+                            <!-- Header -->
+                            <div style="height: 24px; background: white; border-bottom: 1px solid #e0e0e0; padding: 0 10px; display: flex; align-items: center; justify-content: space-between; flex-shrink:0;">
+                                <div>
+                                    <span style="font-weight: bold; font-size: 9px; color: #2b2b2b;">Dashboard</span>
+                                    <span style="font-size: 6px; color: #6b7280; margin-left: 5px;">Hi, admin!</span>
+                                </div>
+                                <div class="wf-avatar" style="background: #8b7355; color: white;">A</div>
+                            </div>
+                            
+                            <!-- Inner Content -->
+                            <div style="padding: 8px; overflow-y: auto; flex: 1;">
+                                <!-- 4 Cards -->
+                                <div style="display: flex; gap: 4px; margin-bottom: 8px;">
+                                    <div class="wf-card">
+                                        <div style="font-size: 5px; color: #6b7280;">Total Sparepart</div>
+                                        <div class="wf-stat-value">111</div>
+                                    </div>
+                                    <div class="wf-card">
+                                        <div style="font-size: 5px; color: #8b7355;">Stok Kritis</div>
+                                        <div class="wf-stat-value" style="color: #8b7355;">5</div>
+                                    </div>
+                                    <div class="wf-card">
+                                        <div style="font-size: 5px; color: #6b7280;">Kategori</div>
+                                        <div class="wf-stat-value">3</div>
+                                    </div>
+                                    <div class="wf-card">
+                                        <div style="font-size: 5px; color: #8b7355;">Pendapatan</div>
+                                        <div class="wf-stat-value" style="font-size: 8px; color: #8b7355;">Rp 12.5M</div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Bottom Panels -->
+                                <div style="display: flex; gap: 6px;">
+                                    <!-- Left Box: Stok Kritis -->
+                                    <div class="wf-box" style="flex: 1; padding: 6px; background: white; margin-bottom: 0;">
+                                        <div style="font-size: 7px; font-weight: bold; color: #3a3632; margin-bottom: 4px; border-bottom: 1px solid #eee; padding-bottom: 2px;">⚠️ Peringatan Stok Kritis</div>
+                                        <table style="width: 100%; border-collapse: collapse; font-size: 6px;">
+                                            <tbody>
+                                                <tr style="border-bottom: 1px solid #f0f0f0;">
+                                                    <td style="padding: 2px 0;"><strong>AKI GTZ-5 S</strong></td>
+                                                    <td style="padding: 2px 0; text-align: right;"><strong>2</strong>/3</td>
+                                                </tr>
+                                                <tr style="border-bottom: 1px solid #f0f0f0;">
+                                                    <td style="padding: 2px 0;"><strong>AKI GTZ-6 V</strong></td>
+                                                    <td style="padding: 2px 0; text-align: right;"><strong>2</strong>/3</td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="padding: 2px 0;"><strong>As kick Selah</strong></td>
+                                                    <td style="padding: 2px 0; text-align: right;"><strong>5</strong>/5</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    
+                                    <!-- Right Box: Transaksi Terbaru -->
+                                    <div class="wf-box" style="flex: 1; padding: 6px; background: white; margin-bottom: 0;">
+                                        <div style="font-size: 7px; font-weight: bold; color: #3a3632; margin-bottom: 4px; border-bottom: 1px solid #eee; padding-bottom: 2px;">🛒 Transaksi Terbaru</div>
+                                        <table style="width: 100%; border-collapse: collapse; font-size: 6px;">
+                                            <tbody>
+                                                <tr style="border-bottom: 1px solid #f0f0f0;">
+                                                    <td style="padding: 2px 0;">Bearing HONDA 6201</td>
+                                                    <td style="padding: 2px 0; text-align: right;">2 unit</td>
+                                                </tr>
+                                                <tr style="border-bottom: 1px solid #f0f0f0;">
+                                                    <td style="padding: 2px 0;">Busi NGK D8EA</td>
+                                                    <td style="padding: 2px 0; text-align: right;">1 unit</td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="padding: 2px 0;">CASTROL 2T</td>
+                                                    <td style="padding: 2px 0; text-align: right;">1 unit</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="caption-text">Gambar 3.2 Rancangan Dashboard</p>
+                </div>
+            </div>
+            
+            <!-- WIREFRAME 3: DATA SPAREPART -->
+            <div class="wireframe-item" style="grid-column: span 2;">
+                <div class="wireframe-header">3. Data Sparepart</div>
+                <div class="wireframe-canvas">
+                    <div class="wf-window">
+                        <!-- Sidebar -->
+                        <div class="wf-sidebar">
+                            <div class="wf-sidebar-brand">
+                                <div class="wf-sidebar-logo">SM</div>
+                                <span>Siska Maju</span>
+                            </div>
+                            <div class="wf-sidebar-group">MENU UTAMA</div>
+                            <div class="wf-nav-item"><div class="wf-nav-icon"></div> Dashboard</div>
+                            <div class="wf-nav-item"><div class="wf-nav-icon"></div> Prediksi Restok</div>
+                            <div class="wf-nav-item"><div class="wf-nav-icon"></div> Laporan</div>
+                            <div class="wf-sidebar-group">MANAJEMEN DATA</div>
+                            <div class="wf-nav-item"><div class="wf-nav-icon"></div> Kategori</div>
+                            <div class="wf-nav-item active"><div class="wf-nav-icon"></div> Sparepart</div>
+                            <div class="wf-nav-item"><div class="wf-nav-icon"></div> Transaksi</div>
+                            <div style="flex-grow: 1;"></div>
+                            <div class="wf-nav-item" style="color: #888888;"><div class="wf-nav-icon" style="border-color: #888888;"></div> Keluar</div>
+                        </div>
+                        
+                        <div style="flex: 1; background: #f5f5f5; display: flex; flex-direction: column; overflow: hidden;">
+                            <!-- Header -->
+                            <div style="height: 24px; background: white; border-bottom: 1px solid #e0e0e0; padding: 0 10px; display: flex; align-items: center; justify-content: space-between; flex-shrink:0;">
+                                <div>
+                                    <span style="font-weight: bold; font-size: 9px; color: #2b2b2b;">Data Sparepart</span>
+                                </div>
+                                <div class="wf-avatar" style="background: #8b7355; color: white;">A</div>
+                            </div>
+                            
+                            <div style="padding: 8px; overflow-y: auto; flex: 1;">
+                                <div style="display: flex; gap: 4px; margin-bottom: 6px;">
+                                    <div class="wf-card" style="padding: 4px;">
+                                        <div style="font-size: 5px; color: #6b7280;">Total Item</div>
+                                        <div class="wf-stat-value" style="font-size:9px;">111</div>
+                                    </div>
+                                    <div class="wf-card" style="padding: 4px;">
+                                        <div style="font-size: 5px; color: #8b7355;">Stok Kritis</div>
+                                        <div class="wf-stat-value" style="font-size:9px; color: #8b7355;">5</div>
+                                    </div>
+                                    <div class="wf-card" style="padding: 4px;">
+                                        <div style="font-size: 5px; color: #666666;">Aman</div>
+                                        <div class="wf-stat-value" style="font-size:9px; color: #666666;">106</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="wf-box" style="padding: 6px; background: white; margin-bottom: 0;">
+                                    <div style="display: flex; gap: 4px; align-items: center; margin-bottom: 6px; border-bottom: 1px solid #eee; padding-bottom: 4px;">
+                                        <div class="wf-button outline" style="height: 14px; font-size: 6px; padding: 0 4px;">Lihat Stok</div>
+                                        <div class="wf-button outline" style="height: 14px; font-size: 6px; padding: 0 4px;">Kelola Data</div>
+                                        <div style="flex: 1;"></div>
+                                        <div class="wf-input" style="width: 70px; height: 14px; font-size: 6px;">🔍 Cari...</div>
+                                        <div class="wf-button" style="height: 14px; font-size: 6px; padding: 0 4px; background: #8b7355;">+ Tambah</div>
+                                    </div>
+                                    
+                                    <table class="wf-table">
+                                        <thead>
+                                            <tr>
+                                                <th style="padding: 2px 4px;">ID</th>
+                                                <th style="padding: 2px 4px;">Merk / Tipe Motor</th>
+                                                <th style="padding: 2px 4px;">Spesifikasi</th>
+                                                <th style="padding: 2px 4px;">Stok</th>
+                                                <th style="padding: 2px 4px;">Status</th>
+                                                <th style="padding: 2px 4px;">Aksi</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr style="border-bottom: 1px solid #f0f0f0;">
+                                                <td style="padding: 2px 4px;">1</td>
+                                                <td style="padding: 2px 4px;">MATIC & BEBEK</td>
+                                                <td style="padding: 2px 4px;">AKI GTZ-5 S</td>
+                                                <td style="padding: 2px 4px;">2</td>
+                                                <td style="padding: 2px 4px;"><span class="wf-badge warning">Kritis</span></td>
+                                                <td style="padding: 2px 4px;"><div style="display:flex; gap: 2px;"><div class="action-box"></div><div class="action-box"></div></div></td>
+                                            </tr>
+                                            <tr style="border-bottom: 1px solid #f0f0f0;">
+                                                <td style="padding: 2px 4px;">2</td>
+                                                <td style="padding: 2px 4px;">Universal</td>
+                                                <td style="padding: 2px 4px;">Bearing HONDA 6201</td>
+                                                <td style="padding: 2px 4px;">20</td>
+                                                <td style="padding: 2px 4px;"><span class="wf-badge success">Aman</span></td>
+                                                <td style="padding: 2px 4px;"><div style="display:flex; gap: 2px;"><div class="action-box"></div><div class="action-box"></div></div></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="caption-text">Gambar 3.3 Rancangan Halaman Data Sparepart</p>
+                </div>
+            </div>
+            
+            <!-- WIREFRAME 4: TRANSAKSI -->
+            <div class="wireframe-item" style="grid-column: span 2;">
+                <div class="wireframe-header">4. Transaksi Penjualan</div>
+                <div class="wireframe-canvas">
+                    <div class="wf-window">
+                        <!-- Sidebar -->
+                        <div class="wf-sidebar">
+                            <div class="wf-sidebar-brand">
+                                <div class="wf-sidebar-logo">SM</div>
+                                <span>Siska Maju</span>
+                            </div>
+                            <div class="wf-sidebar-group">MENU UTAMA</div>
+                            <div class="wf-nav-item"><div class="wf-nav-icon"></div> Dashboard</div>
+                            <div class="wf-nav-item"><div class="wf-nav-icon"></div> Prediksi Restok</div>
+                            <div class="wf-nav-item"><div class="wf-nav-icon"></div> Laporan</div>
+                            <div class="wf-sidebar-group">MANAJEMEN DATA</div>
+                            <div class="wf-nav-item"><div class="wf-nav-icon"></div> Kategori</div>
+                            <div class="wf-nav-item"><div class="wf-nav-icon"></div> Sparepart</div>
+                            <div class="wf-nav-item active"><div class="wf-nav-icon"></div> Transaksi</div>
+                            <div style="flex-grow: 1;"></div>
+                            <div class="wf-nav-item" style="color: #888888;"><div class="wf-nav-icon" style="border-color: #888888;"></div> Keluar</div>
+                        </div>
+                        
+                        <div style="flex: 1; background: #f5f5f5; display: flex; flex-direction: column; overflow: hidden;">
+                            <!-- Header -->
+                            <div style="height: 24px; background: white; border-bottom: 1px solid #e0e0e0; padding: 0 10px; display: flex; align-items: center; justify-content: space-between; flex-shrink:0;">
+                                <div>
+                                    <span style="font-weight: bold; font-size: 9px; color: #2b2b2b;">Transaksi Penjualan</span>
+                                </div>
+                                <div class="wf-avatar" style="background: #8b7355; color: white;">A</div>
+                            </div>
+                            
+                            <div style="padding: 8px; overflow-y: auto; flex: 1;">
+                                <div class="wf-box" style="padding: 6px; background: white; margin-bottom: 0;">
+                                    <div style="display: flex; gap: 4px; align-items: center; margin-bottom: 6px; border-bottom: 1px solid #eee; padding-bottom: 4px;">
+                                        <span style="font-size: 7px; font-weight: bold; color: #2b2b2b;">Riwayat Penjualan</span>
+                                        <div style="flex: 1;"></div>
+                                        <div class="wf-input" style="width: 70px; height: 14px; font-size: 6px;">📅 Filter Tanggal</div>
+                                        <div class="wf-button" style="height: 14px; font-size: 6px; padding: 0 4px; background: #8b7355;">+ Catat Transaksi</div>
+                                    </div>
+                                    
+                                    <table class="wf-table">
+                                        <thead>
+                                            <tr>
+                                                <th style="padding: 2px 4px;">ID</th>
+                                                <th style="padding: 2px 4px;">Tanggal</th>
+                                                <th style="padding: 2px 4px;">Sparepart</th>
+                                                <th style="padding: 2px 4px;">Qty</th>
+                                                <th style="padding: 2px 4px;">Total</th>
+                                                <th style="padding: 2px 4px;">Aksi</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr style="border-bottom: 1px solid #f0f0f0;">
+                                                <td style="padding: 2px 4px;">TRX-01</td>
+                                                <td style="padding: 2px 4px;">2026-07-04</td>
+                                                <td style="padding: 2px 4px;">Bearing HONDA 6201</td>
+                                                <td style="padding: 2px 4px;">2</td>
+                                                <td style="padding: 2px 4px;">Rp 40.000</td>
+                                                <td style="padding: 2px 4px;"><div class="action-box"></div></td>
+                                            </tr>
+                                            <tr style="border-bottom: 1px solid #f0f0f0;">
+                                                <td style="padding: 2px 4px;">TRX-02</td>
+                                                <td style="padding: 2px 4px;">2026-07-04</td>
+                                                <td style="padding: 2px 4px;">CASTROL 2T</td>
+                                                <td style="padding: 2px 4px;">1</td>
+                                                <td style="padding: 2px 4px;">Rp 54.000</td>
+                                                <td style="padding: 2px 4px;"><div class="action-box"></div></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="caption-text">Gambar 3.4 Rancangan Halaman Transaksi Penjualan</p>
+                </div>
+            </div>
+            
+            <!-- WIREFRAME 5: LAPORAN KEUANGAN -->
+            <div class="wireframe-item" style="grid-column: span 2;">
+                <div class="wireframe-header">5. Laporan Keuangan</div>
+                <div class="wireframe-canvas">
+                    <div class="wf-window">
+                        <!-- Sidebar -->
+                        <div class="wf-sidebar">
+                            <div class="wf-sidebar-brand">
+                                <div class="wf-sidebar-logo">SM</div>
+                                <span>Siska Maju</span>
+                            </div>
+                            <div class="wf-sidebar-group">MENU UTAMA</div>
+                            <div class="wf-nav-item"><div class="wf-nav-icon"></div> Dashboard</div>
+                            <div class="wf-nav-item"><div class="wf-nav-icon"></div> Prediksi Restok</div>
+                            <div class="wf-nav-item active"><div class="wf-nav-icon"></div> Laporan</div>
+                            <div class="wf-sidebar-group">MANAJEMEN DATA</div>
+                            <div class="wf-nav-item"><div class="wf-nav-icon"></div> Kategori</div>
+                            <div class="wf-nav-item"><div class="wf-nav-icon"></div> Sparepart</div>
+                            <div class="wf-nav-item"><div class="wf-nav-icon"></div> Transaksi</div>
+                            <div style="flex-grow: 1;"></div>
+                            <div class="wf-nav-item" style="color: #888888;"><div class="wf-nav-icon" style="border-color: #888888;"></div> Keluar</div>
+                        </div>
+                        
+                        <div style="flex: 1; background: #f5f5f5; display: flex; flex-direction: column; overflow: hidden;">
+                            <!-- Header -->
+                            <div style="height: 24px; background: white; border-bottom: 1px solid #e0e0e0; padding: 0 10px; display: flex; align-items: center; justify-content: space-between; flex-shrink:0;">
+                                <div>
+                                    <span style="font-weight: bold; font-size: 9px; color: #2b2b2b;">Laporan Keuangan</span>
+                                </div>
+                                <div class="wf-avatar" style="background: #8b7355; color: white;">A</div>
+                            </div>
+                            
+                            <div style="padding: 8px; overflow-y: auto; flex: 1;">
+                                <!-- Filter Box -->
+                                <div class="wf-box" style="padding: 4px; background: white; margin-bottom: 6px;">
+                                    <div style="display: flex; gap: 4px; align-items: flex-end;">
+                                        <div style="flex: 1;">
+                                            <span style="font-size: 5px; color:#6b7280; display:block; margin-bottom:2px;">Dari</span>
+                                            <div class="wf-input" style="height: 14px; font-size: 6px;">📅 2026-07-01</div>
+                                        </div>
+                                        <div style="flex: 1;">
+                                            <span style="font-size: 5px; color:#6b7280; display:block; margin-bottom:2px;">Sampai</span>
+                                            <div class="wf-input" style="height: 14px; font-size: 6px;">📅 2026-07-04</div>
+                                        </div>
+                                        <div class="wf-button" style="height: 14px; font-size: 6px; padding: 0 4px; background: #8b7355;">Tampilkan</div>
+                                        <div class="wf-button outline" style="height: 14px; font-size: 6px; padding: 0 4px; border-color: #8b7355; color:#8b7355;">🖨️ Cetak</div>
+                                    </div>
+                                </div>
+                                
+                                <!-- 4 summary cards -->
+                                <div style="display: flex; gap: 4px; margin-bottom: 6px;">
+                                    <div class="wf-card" style="padding: 4px;">
+                                        <div style="font-size: 5px; color: #6b7280;">Transaksi</div>
+                                        <div style="font-size: 8px; font-weight: bold; margin-top: 1px;">2</div>
+                                    </div>
+                                    <div class="wf-card" style="padding: 4px;">
+                                        <div style="font-size: 5px; color: #6b7280;">Pendapatan</div>
+                                        <div style="font-size: 8px; font-weight: bold; margin-top: 1px;">Rp 94.000</div>
+                                    </div>
+                                    <div class="wf-card" style="padding: 4px;">
+                                        <div style="font-size: 5px; color: #6b7280;">Modal</div>
+                                        <div style="font-size: 8px; font-weight: bold; margin-top: 1px;">Rp 60.000</div>
+                                    </div>
+                                    <div class="wf-card" style="padding: 4px;">
+                                        <div style="font-size: 5px; color: #8b7355;">Untung</div>
+                                        <div style="font-size: 8px; font-weight: bold; margin-top: 1px; color:#8b7355;">Rp 34.000</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="wf-box" style="padding: 6px; background: white; margin-bottom: 0;">
+                                    <div style="font-size: 7px; font-weight: bold; color: #2b2b2b; margin-bottom: 4px;">Item Terlaris</div>
+                                    <table class="wf-table">
+                                        <thead>
+                                            <tr>
+                                                <th style="padding: 2px 4px;">Rank</th>
+                                                <th style="padding: 2px 4px;">Sparepart</th>
+                                                <th style="padding: 2px 4px;">Qty</th>
+                                                <th style="padding: 2px 4px;">Pendapatan</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr style="border-bottom: 1px solid #f0f0f0;">
+                                                <td style="padding: 2px 4px;">1</td>
+                                                <td style="padding: 2px 4px;">Bearing HONDA 6201</td>
+                                                <td style="padding: 2px 4px;">2 unit</td>
+                                                <td style="padding: 2px 4px;">Rp 40.000</td>
+                                            </tr>
+                                            <tr style="border-bottom: 1px solid #f0f0f0;">
+                                                <td style="padding: 2px 4px;">2</td>
+                                                <td style="padding: 2px 4px;">CASTROL 2T</td>
+                                                <td style="padding: 2px 4px;">1 unit</td>
+                                                <td style="padding: 2px 4px;">Rp 54.000</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="caption-text">Gambar 3.5 Rancangan Halaman Laporan Keuangan</p>
+                </div>
+            </div>
+            
+            <!-- WIREFRAME 6: PREDIKSI RESTOK -->
+            <div class="wireframe-item" style="grid-column: span 2;">
+                <div class="wireframe-header">6. Prediksi Restok</div>
+                <div class="wireframe-canvas">
+                    <div class="wf-window">
+                        <!-- Sidebar -->
+                        <div class="wf-sidebar">
+                            <div class="wf-sidebar-brand">
+                                <div class="wf-sidebar-logo">SM</div>
+                                <span>Siska Maju</span>
+                            </div>
+                            <div class="wf-sidebar-group">MENU UTAMA</div>
+                            <div class="wf-nav-item"><div class="wf-nav-icon"></div> Dashboard</div>
+                            <div class="wf-nav-item active"><div class="wf-nav-icon"></div> Prediksi Restok</div>
+                            <div class="wf-nav-item"><div class="wf-nav-icon"></div> Laporan</div>
+                            <div class="wf-sidebar-group">MANAJEMEN DATA</div>
+                            <div class="wf-nav-item"><div class="wf-nav-icon"></div> Kategori</div>
+                            <div class="wf-nav-item"><div class="wf-nav-icon"></div> Sparepart</div>
+                            <div class="wf-nav-item"><div class="wf-nav-icon"></div> Transaksi</div>
+                            <div style="flex-grow: 1;"></div>
+                            <div class="wf-nav-item" style="color: #888888;"><div class="wf-nav-icon" style="border-color: #888888;"></div> Keluar</div>
+                        </div>
+                        
+                        <div style="flex: 1; background: #f5f5f5; display: flex; flex-direction: column; overflow: hidden;">
+                            <!-- Header -->
+                            <div style="height: 24px; background: white; border-bottom: 1px solid #e0e0e0; padding: 0 10px; display: flex; align-items: center; justify-content: space-between; flex-shrink:0;">
+                                <div>
+                                    <span style="font-weight: bold; font-size: 9px; color: #3a3632;">Prediksi Restok</span>
+                                </div>
+                                <div class="wf-avatar" style="background: #8b7355; color: white;">A</div>
+                            </div>
+                            
+                            <div style="padding: 8px; overflow-y: auto; flex: 1;">
+                                <!-- Summary Cards -->
+                                <div style="display: flex; gap: 4px; margin-bottom: 8px;">
+                                    <div class="wf-card" style="padding: 4px;">
+                                        <div style="font-size: 5px; color: #7a756e;">Total</div>
+                                        <div style="font-size: 8px; font-weight: bold; margin-top: 1px;">111</div>
+                                    </div>
+                                    <div class="wf-card" style="padding: 4px;">
+                                        <div style="font-size: 5px; color: #555555;">Aman</div>
+                                        <div style="font-size: 8px; font-weight: bold; margin-top: 1px; color:#555555;">106</div>
+                                    </div>
+                                    <div class="wf-card" style="padding: 4px;">
+                                        <div style="font-size: 5px; color: #888888;">Kritis</div>
+                                        <div style="font-size: 8px; font-weight: bold; margin-top: 1px; color:#888888;">5</div>
+                                    </div>
+                                    <div class="wf-card" style="padding: 4px;">
+                                        <div style="font-size: 5px; color: #cccccc;">Habis</div>
+                                        <div style="font-size: 8px; font-weight: bold; margin-top: 1px; color:#cccccc;">0</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="wf-box" style="padding: 6px; background: white; margin-bottom: 0;">
+                                    <div style="font-size: 7px; font-weight: bold; color: #3a3632; margin-bottom: 4px;">📋 Prediksi Restok</div>
+                                    <table style="width: 100%; border-collapse: collapse; font-size: 6px;">
+                                        <thead>
+                                            <tr>
+                                                <th style="padding: 2px 4px;">Sparepart</th>
+                                                <th style="padding: 2px 4px;">Stok</th>
+                                                <th style="padding: 2px 4px;">Min</th>
+                                                <th style="padding: 2px 4px;">Avg/Minggu</th>
+                                                <th style="padding: 2px 4px;">Sisa Hari</th>
+                                                <th style="padding: 2px 4px;">Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr style="border-bottom: 1px solid #f0f0f0;">
+                                                <td style="padding: 2px 4px;"><strong>AKI GTZ-5 S</strong></td>
+                                                <td style="padding: 2px 4px;">2</td>
+                                                <td style="padding: 2px 4px;">3</td>
+                                                <td style="padding: 2px 4px;">1.4 unit</td>
+                                                <td style="padding: 2px 4px;">10 hari</td>
+                                                <td style="padding: 2px 4px;"><span class="wf-badge warning">Kritis</span></td>
+                                            </tr>
+                                            <tr style="border-bottom: 1px solid #f0f0f0;">
+                                                <td style="padding: 2px 4px;"><strong>Bearing HONDA 6201</strong></td>
+                                                <td style="padding: 2px 4px;">20</td>
+                                                <td style="padding: 2px 4px;">5</td>
+                                                <td style="padding: 2px 4px;">2.5 unit</td>
+                                                <td style="padding: 2px 4px;">56 hari</td>
+                                                <td style="padding: 2px 4px;"><span class="wf-badge success">Aman</span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="caption-text">Gambar 3.6 Rancangan Halaman Prediksi Restok</p>
+                </div>
+            </div>
+            
+            <!-- WIREFRAME 7: KELOLA KATEGORI -->
+            <div class="wireframe-item" style="grid-column: span 2;">
+                <div class="wireframe-header">7. Kelola Kategori</div>
+                <div class="wireframe-canvas">
+                    <div class="wf-window">
+                        <!-- Sidebar -->
+                        <div class="wf-sidebar">
+                            <div class="wf-sidebar-brand">
+                                <div class="wf-sidebar-logo">SM</div>
+                                <span>Siska Maju</span>
+                            </div>
+                            <div class="wf-sidebar-group">MENU UTAMA</div>
+                            <div class="wf-nav-item"><div class="wf-nav-icon"></div> Dashboard</div>
+                            <div class="wf-nav-item"><div class="wf-nav-icon"></div> Prediksi Restok</div>
+                            <div class="wf-nav-item"><div class="wf-nav-icon"></div> Laporan</div>
+                            <div class="wf-sidebar-group">MANAJEMEN DATA</div>
+                            <div class="wf-nav-item active"><div class="wf-nav-icon"></div> Kategori</div>
+                            <div class="wf-nav-item"><div class="wf-nav-icon"></div> Sparepart</div>
+                            <div class="wf-nav-item"><div class="wf-nav-icon"></div> Transaksi</div>
+                            <div style="flex-grow: 1;"></div>
+                            <div class="wf-nav-item" style="color: #888888;"><div class="wf-nav-icon" style="border-color: #888888;"></div> Keluar</div>
+                        </div>
+                        
+                        <div style="flex: 1; background: #f5f5f5; display: flex; flex-direction: column; overflow: hidden;">
+                            <!-- Header -->
+                            <div style="height: 24px; background: white; border-bottom: 1px solid #e0e0e0; padding: 0 10px; display: flex; align-items: center; justify-content: space-between; flex-shrink:0;">
+                                <div>
+                                    <span style="font-weight: bold; font-size: 9px; color: #2b2b2b;">Kelola Kategori</span>
+                                </div>
+                                <div class="wf-avatar" style="background: #8b7355; color: white;">A</div>
+                            </div>
+                            
+                            <div style="padding: 8px; overflow-y: auto; flex: 1;">
+                                <div class="wf-card" style="margin-bottom: 6px; padding: 4px;">
+                                    <div style="font-size: 5px; color: #6b7280;">Total Kategori</div>
+                                    <div class="wf-stat-value" style="font-size:9px;">3</div>
+                                </div>
+                                
+                                <div class="wf-box" style="padding: 6px; background: white; margin-bottom: 0;">
+                                    <div style="display: flex; gap: 4px; align-items: center; margin-bottom: 6px; border-bottom: 1px solid #eee; padding-bottom: 4px;">
+                                        <span style="font-size: 7px; font-weight: bold; color: #2b2b2b;">Daftar Kategori</span>
+                                        <div style="flex: 1;"></div>
+                                        <div class="wf-input" style="width: 70px; height: 14px; font-size: 6px;">🔍 Cari...</div>
+                                        <div class="wf-button" style="height: 14px; font-size: 6px; padding: 0 4px; background: #8b7355;">+ Tambah</div>
+                                    </div>
+                                    
+                                    <table class="wf-table">
+                                        <thead>
+                                            <tr>
+                                                <th style="padding: 2px 4px;">ID</th>
+                                                <th style="padding: 2px 4px;">Nama Kategori</th>
+                                                <th style="padding: 2px 4px;">Deskripsi</th>
+                                                <th style="padding: 2px 4px;">Dibuat</th>
+                                                <th style="padding: 2px 4px;">Aksi</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr style="border-bottom: 1px solid #f0f0f0;">
+                                                <td style="padding: 2px 4px;">1</td>
+                                                <td style="padding: 2px 4px;"><span class="wf-badge" style="background:#e0e0e0; color:#333; border: 0.5px solid #ccc;">Oli Mesin</span></td>
+                                                <td style="padding: 2px 4px;">Oli mesin 2T, 4T, matic, dan racing</td>
+                                                <td style="padding: 2px 4px;">2026-07-04</td>
+                                                <td style="padding: 2px 4px;"><div style="display:flex; gap: 2px;"><div class="action-box"></div><div class="action-box"></div></div></td>
+                                            </tr>
+                                            <tr style="border-bottom: 1px solid #f0f0f0;">
+                                                <td style="padding: 2px 4px;">2</td>
+                                                <td style="padding: 2px 4px;"><span class="wf-badge" style="background:#e0e0e0; color:#333; border: 0.5px solid #ccc;">Sparepart</span></td>
+                                                <td style="padding: 2px 4px;">Onderdil dan komponen kendaraan</td>
+                                                <td style="padding: 2px 4px;">2026-07-04</td>
+                                                <td style="padding: 2px 4px;"><div style="display:flex; gap: 2px;"><div class="action-box"></div><div class="action-box"></div></div></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="caption-text">Gambar 3.7 Rancangan Halaman Kelola Kategori</p>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</body>
+</html>

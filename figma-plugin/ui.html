@@ -1,0 +1,181 @@
+<html>
+<head>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #1e1e1e;
+      color: #e0e0e0;
+      padding: 16px;
+    }
+    h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .subtitle {
+      font-size: 11px;
+      color: #999;
+      margin-bottom: 16px;
+    }
+    .page-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .page-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      background: #2a2a2a;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .page-item:hover { background: #333; }
+    .page-item input[type="checkbox"] {
+      accent-color: #8b7355;
+      width: 14px;
+      height: 14px;
+    }
+    .page-item label {
+      font-size: 12px;
+      cursor: pointer;
+      flex: 1;
+    }
+    .page-item .badge {
+      font-size: 9px;
+      background: #8b7355;
+      color: white;
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+    button.primary {
+      width: 100%;
+      padding: 10px;
+      background: linear-gradient(135deg, #8b7355, #6d5a43);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    button.primary:hover { opacity: 0.9; }
+    button.primary:disabled { opacity: 0.5; cursor: not-allowed; }
+    .progress {
+      margin-top: 12px;
+      font-size: 11px;
+      color: #8b7355;
+      text-align: center;
+      display: none;
+    }
+    .select-all {
+      font-size: 11px;
+      color: #8b7355;
+      cursor: pointer;
+      margin-bottom: 8px;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <h2>🏍️ Siska Maju Motor</h2>
+  <p class="subtitle">Wireframe & Design Generator</p>
+
+  <p class="select-all" onclick="toggleAll()">Pilih Semua / Hapus Semua</p>
+
+  <div class="page-list">
+    <div class="page-item">
+      <input type="checkbox" id="pg1" checked>
+      <label for="pg1">1. Halaman Login</label>
+      <span class="badge">Wireframe</span>
+    </div>
+    <div class="page-item">
+      <input type="checkbox" id="pg2" checked>
+      <label for="pg2">2. Dashboard</label>
+      <span class="badge">Wireframe</span>
+    </div>
+    <div class="page-item">
+      <input type="checkbox" id="pg3" checked>
+      <label for="pg3">3. Data Sparepart</label>
+      <span class="badge">Wireframe</span>
+    </div>
+    <div class="page-item">
+      <input type="checkbox" id="pg4" checked>
+      <label for="pg4">4. Transaksi Penjualan</label>
+      <span class="badge">Wireframe</span>
+    </div>
+    <div class="page-item">
+      <input type="checkbox" id="pg5" checked>
+      <label for="pg5">5. Laporan Keuangan</label>
+      <span class="badge">Wireframe</span>
+    </div>
+    <div class="page-item">
+      <input type="checkbox" id="pg6" checked>
+      <label for="pg6">6. Prediksi Restok</label>
+      <span class="badge">Wireframe</span>
+    </div>
+    <div class="page-item">
+      <input type="checkbox" id="pg7" checked>
+      <label for="pg7">7. Kelola Kategori</label>
+      <span class="badge">Wireframe</span>
+    </div>
+  </div>
+
+  <button class="primary" id="generateBtn" onclick="generate()">
+    🚀 Generate Wireframes
+  </button>
+  <div class="progress" id="progress">Sedang membuat wireframe...</div>
+
+  <div style="margin-top: 10px; font-size: 10px; color: #888; text-align: center; line-height: 1.4;">
+    💡 Pastikan berada di <b>Design Mode</b> (bukan Dev Mode / tekan <kbd style="background:#333;padding:1px 4px;border-radius:3px;">Shift+D</kbd>) saat generate.
+  </div>
+
+  <script>
+    function toggleAll() {
+      const boxes = document.querySelectorAll('input[type="checkbox"]');
+      const allChecked = Array.from(boxes).every(b => b.checked);
+      boxes.forEach(b => b.checked = !allChecked);
+    }
+
+    function generate() {
+      const pages = [];
+      for (let i = 1; i <= 7; i++) {
+        const el = document.getElementById('pg' + i);
+        if (el && el.checked) pages.push(i);
+      }
+      if (pages.length === 0) {
+        alert('Pilih minimal 1 halaman!');
+        return;
+      }
+
+      document.getElementById('generateBtn').disabled = true;
+      document.getElementById('progress').style.display = 'block';
+      document.getElementById('progress').textContent = 'Sedang membuat wireframe...';
+
+      parent.postMessage({ pluginMessage: { type: 'generate', pages: pages } }, '*');
+    }
+
+    window.onmessage = (event) => {
+      if (!event.data || !event.data.pluginMessage) return;
+      const msg = event.data.pluginMessage;
+      if (msg.type === 'progress') {
+        document.getElementById('progress').textContent = msg.text;
+      }
+      if (msg.type === 'done') {
+        document.getElementById('generateBtn').disabled = false;
+        document.getElementById('progress').textContent = '✅ Selesai! ' + msg.count + ' wireframe berhasil dibuat.';
+      }
+      if (msg.type === 'error') {
+        document.getElementById('generateBtn').disabled = false;
+        document.getElementById('progress').textContent = msg.text;
+      }
+    };
+  </script>
+</body>
+</html>

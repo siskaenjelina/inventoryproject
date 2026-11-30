@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabel 2.4 Notasi Class Diagram</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 12pt;
+            line-height: 1.5;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background: white;
+        }
+        h3 {
+            text-align: center;
+            font-size: 12pt;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #000;
+            padding: 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background-color: #f0f0f0;
+            font-weight: bold;
+            text-align: center;
+        }
+        .col-no {
+            width: 8%;
+            text-align: center;
+        }
+        .col-simbol {
+            width: 20%;
+            text-align: center;
+        }
+        .col-nama {
+            width: 25%;
+        }
+        .col-keterangan {
+            width: 47%;
+        }
+        .caption {
+            text-align: center;
+            font-style: italic;
+            margin-top: 10px;
+            font-size: 11pt;
+        }
+    </style>
+</head>
+<body>
+    <h3>Tabel 2.4 Notasi Class Diagram</h3>
+    
+    <table>
+        <thead>
+            <tr>
+                <th class="col-no">No</th>
+                <th class="col-simbol">Simbol</th>
+                <th class="col-nama">Nama Notasi</th>
+                <th class="col-keterangan">Keterangan</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="col-no">1</td>
+                <td class="col-simbol">
+                    <svg width="100" height="80">
+                        <rect x="5" y="5" width="90" height="70" fill="white" stroke="black" stroke-width="2"/>
+                        <text x="50" y="20" text-anchor="middle" font-size="10" font-family="Arial" font-weight="bold">NamaClass</text>
+                        <line x1="5" y1="25" x2="95" y2="25" stroke="black" stroke-width="1"/>
+                        <text x="10" y="38" font-size="8" font-family="Arial">-atribut</text>
+                        <line x1="5" y1="45" x2="95" y2="45" stroke="black" stroke-width="1"/>
+                        <text x="10" y="58" font-size="8" font-family="Arial">+method()</text>
+                    </svg>
+                </td>
+                <td class="col-nama"><i>Class</i></td>
+                <td class="col-keterangan">Menggambarkan entitas atau objek dalam sistem yang memiliki atribut dan method. Terdiri dari 3 bagian: nama kelas (atas), atribut (tengah), dan method/operasi (bawah).</td>
+            </tr>
+            <tr>
+                <td class="col-no">2</td>
+                <td class="col-simbol">
+                    <svg width="120" height="30">
+                        <line x1="10" y1="15" x2="110" y2="15" stroke="black" stroke-width="2"/>
+                        <text x="60" y="12" text-anchor="middle" font-size="8" font-family="Arial">1..* --- 0..*</text>
+                    </svg>
+                </td>
+                <td class="col-nama"><i>Association</i></td>
+                <td class="col-keterangan">Menggambarkan hubungan umum antar kelas. Garis menghubungkan dua kelas dengan kardinalitas (1, *, 0..1, 1..*) yang menunjukkan jumlah objek yang terlibat dalam relasi.</td>
+            </tr>
+            <tr>
+                <td class="col-no">3</td>
+                <td class="col-simbol">
+                    <svg width="120" height="30">
+                        <line x1="10" y1="15" x2="105" y2="15" stroke="black" stroke-width="2"/>
+                        <polygon points="110,15 100,10 100,20" fill="white" stroke="black" stroke-width="2"/>
+                    </svg>
+                </td>
+                <td class="col-nama"><i>Aggregation</i></td>
+                <td class="col-keterangan">Hubungan "has-a" atau "bagian dari" yang bersifat lemah, dimana objek bagian dapat eksis sendiri tanpa objek utama. Digambarkan dengan garis dan belah ketupat kosong di ujung kelas utama.</td>
+            </tr>
+            <tr>
+                <td class="col-no">4</td>
+                <td class="col-simbol">
+                    <svg width="120" height="30">
+                        <line x1="10" y1="15" x2="105" y2="15" stroke="black" stroke-width="2"/>
+                        <polygon points="110,15 100,10 100,20" fill="black" stroke="black" stroke-width="2"/>
+                    </svg>
+                </td>
+                <td class="col-nama"><i>Composition</i></td>
+                <td class="col-keterangan">Hubungan "has-a" yang kuat, dimana objek bagian tidak dapat eksis tanpa objek utama. Jika objek utama dihapus, bagian juga ikut terhapus. Digambarkan dengan belah ketupat penuh di ujung kelas utama.</td>
+            </tr>
+            <tr>
+                <td class="col-no">5</td>
+                <td class="col-simbol">
+                    <svg width="120" height="40">
+                        <line x1="50" y1="35" x2="50" y2="10" stroke="black" stroke-width="2"/>
+                        <polygon points="50,5 45,12 55,12" fill="white" stroke="black" stroke-width="2"/>
+                    </svg>
+                </td>
+                <td class="col-nama"><i>Generalization / Inheritance</i></td>
+                <td class="col-keterangan">Menggambarkan hubungan pewarisan (<i>inheritance</i>), dimana kelas anak mewarisi atribut dan method dari kelas induk. Digambarkan dengan garis dan panah segitiga kosong menuju kelas induk.</td>
+            </tr>
+            <tr>
+                <td class="col-no">6</td>
+                <td class="col-simbol">
+                    <svg width="120" height="40">
+                        <line x1="50" y1="35" x2="50" y2="10" stroke="black" stroke-width="2" stroke-dasharray="5,3"/>
+                        <polygon points="50,5 45,12 55,12" fill="white" stroke="black" stroke-width="2"/>
+                    </svg>
+                </td>
+                <td class="col-nama"><i>Realization / Implementation</i></td>
+                <td class="col-keterangan">Menunjukkan bahwa suatu kelas mengimplementasikan <i>interface</i> atau kontrak yang didefinisikan. Digambarkan dengan garis putus-putus dan panah segitiga kosong.</td>
+            </tr>
+            <tr>
+                <td class="col-no">7</td>
+                <td class="col-simbol">
+                    <svg width="100" height="60">
+                        <rect x="5" y="5" width="90" height="50" fill="white" stroke="black" stroke-width="2"/>
+                        <text x="50" y="18" text-anchor="middle" font-size="8" font-family="Arial">«interface»</text>
+                        <text x="50" y="30" text-anchor="middle" font-size="10" font-family="Arial" font-weight="bold">Interface</text>
+                        <line x1="5" y1="35" x2="95" y2="35" stroke="black" stroke-width="1"/>
+                        <text x="10" y="48" font-size="8" font-family="Arial">+method()</text>
+                    </svg>
+                </td>
+                <td class="col-nama"><i>Interface</i></td>
+                <td class="col-keterangan">Kelas abstrak yang hanya mendefinisikan method tanpa implementasi. Ditandai dengan <i>stereotype</i> <b>«interface»</b> di atas nama kelas.</td>
+            </tr>
+            <tr>
+                <td class="col-no">8</td>
+                <td class="col-simbol">
+                    <div style="font-family: monospace; font-size: 11pt; line-height: 1.8;">
+                        <b>+</b> public<br>
+                        <b>-</b> private<br>
+                        <b>#</b> protected
+                    </div>
+                </td>
+                <td class="col-nama"><i>Visibility</i></td>
+                <td class="col-keterangan">Menunjukkan tingkat akses atribut atau method:<br>
+                <b>+</b> (public): dapat diakses dari luar kelas<br>
+                <b>-</b> (private): hanya dapat diakses dari dalam kelas sendiri<br>
+                <b>#</b> (protected): dapat diakses oleh kelas turunan</td>
+            </tr>
+            <tr>
+                <td class="col-no">9</td>
+                <td class="col-simbol">
+                    <svg width="100" height="60">
+                        <rect x="5" y="5" width="90" height="50" fill="white" stroke="black" stroke-width="2"/>
+                        <text x="50" y="18" text-anchor="middle" font-size="8" font-family="Arial" font-style="italic">«abstract»</text>
+                        <text x="50" y="32" text-anchor="middle" font-size="10" font-family="Arial" font-weight="bold" font-style="italic">AbstractClass</text>
+                    </svg>
+                </td>
+                <td class="col-nama"><i>Abstract Class</i></td>
+                <td class="col-keterangan">Kelas yang tidak dapat diinstansiasi secara langsung dan digunakan sebagai template untuk kelas turunan. Nama kelas ditulis dengan huruf miring atau ditandai dengan <b>«abstract»</b>.</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <p class="caption">Sumber: Hasil Analisis (2024)</p>
+</body>
+</html>

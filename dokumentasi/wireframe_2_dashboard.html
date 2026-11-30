@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wireframe - Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .wireframe-container {
+            background: white;
+            border: 2px solid #333;
+            width: 1400px;
+            height: 900px;
+            display: flex;
+            position: relative;
+        }
+        .sidebar {
+            width: 250px;
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            flex-shrink: 0;
+        }
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #34495e;
+        }
+        .sidebar-logo {
+            width: 40px;
+            height: 40px;
+            background: #95a5a6;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        .sidebar-brand {
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .nav-section {
+            margin-bottom: 25px;
+        }
+        .nav-label {
+            font-size: 11px;
+            color: #95a5a6;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        .nav-item {
+            padding: 10px 12px;
+            margin-bottom: 5px;
+            border-radius: 6px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-item.active {
+            background: #34495e;
+        }
+        .nav-icon {
+            width: 18px;
+            height: 18px;
+            background: #95a5a6;
+            border-radius: 3px;
+        }
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .top-header {
+            height: 70px;
+            background: white;
+            border-bottom: 2px solid #e0e0e0;
+            padding: 0 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .header-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #333;
+        }
+        .header-subtitle {
+            font-size: 13px;
+            color: #999;
+        }
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .avatar {
+            width: 40px;
+            height: 40px;
+            background: #bdc3c7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+        .content-area {
+            flex: 1;
+            background: #f8f9fa;
+            padding: 30px;
+            overflow-y: auto;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .stat-info h4 {
+            font-size: 13px;
+            color: #666;
+            margin: 0 0 8px 0;
+            font-weight: 600;
+        }
+        .stat-info .value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #333;
+        }
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        .content-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .card-header {
+            padding: 18px 20px;
+            border-bottom: 2px solid #e0e0e0;
+            font-weight: bold;
+            font-size: 15px;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .card-icon {
+            width: 18px;
+            height: 18px;
+            background: #95a5a6;
+            border-radius: 3px;
+        }
+        .table-wrapper {
+            padding: 20px;
+        }
+        .table-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 10px;
+            padding: 12px 0;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 12px;
+        }
+        .table-row:first-child {
+            font-weight: bold;
+            color: #666;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .badge-warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        .wireframe-label {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: white;
+            padding: 5px 10px;
+            border: 1px solid #333;
+            font-size: 12px;
+            font-weight: bold;
+            z-index: 10;
+        }
+        .caption {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <div class="wireframe-container">
+            <div class="wireframe-label">Wireframe 3.2 - Dashboard</div>
+            
+            <div class="sidebar">
+                <div class="sidebar-header">
+                    <div class="sidebar-logo">📦</div>
+                    <div>
+                        <div class="sidebar-brand">Siska Maju Motor</div>
+                        <div style="font-size: 11px; color: #95a5a6;">Inventori Sparepart</div>
+                    </div>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-label">MENU UTAMA</div>
+                    <div class="nav-item active">
+                        <div class="nav-icon"></div>
+                        <span>Dashboard</span>
+                    </div>
+                    <div class="nav-item">
+                        <div class="nav-icon"></div>
+                        <span>Statistik & Prediksi</span>
+                    </div>
+                    <div class="nav-item">
+                        <div class="nav-icon"></div>
+                        <span>Laporan Keuangan</span>
+                    </div>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-label">MANAJEMEN DATA</div>
+                    <div class="nav-item">
+                        <div class="nav-icon"></div>
+                        <span>Kelola Kategori</span>
+                    </div>
+                    <div class="nav-item">
+                        <div class="nav-icon"></div>
+                        <span>Data Sparepart</span>
+                    </div>
+                    <div class="nav-item">
+                        <div class="nav-icon"></div>
+                        <span>Transaksi Penjualan</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="main-content">
+                <div class="top-header">
+                    <div>
+                        <div class="header-title">Dashboard</div>
+                        <div class="header-subtitle">Selamat datang, admin!</div>
+                    </div>
+                    <div class="user-info">
+                        <div class="avatar">A</div>
+                        <span style="font-size: 14px; font-weight: 600;">admin</span>
+                    </div>
+                </div>
+                
+                <div class="content-area">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-info">
+                                <h4>Total Sparepart</h4>
+                                <div class="value">111</div>
+                            </div>
+                            <div class="stat-icon">📦</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-info">
+                                <h4>Stok Kritis</h4>
+                                <div class="value" style="color: #e74c3c;">5</div>
+                            </div>
+                            <div class="stat-icon" style="background: #ffdddd;">⚠️</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-info">
+                                <h4>Kategori</h4>
+                                <div class="value">3</div>
+                            </div>
+                            <div class="stat-icon">📁</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-info">
+                                <h4>Pendapatan Bulan Ini</h4>
+                                <div class="value" style="font-size: 20px;">Rp 0</div>
+                            </div>
+                            <div class="stat-icon" style="background: #d5f4e6;">💰</div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-grid">
+                        <div class="content-card">
+                            <div class="card-header">
+                                <div class="card-icon"></div>
+                                ⚠️ Peringatan Stok Kritis
+                            </div>
+                            <div class="table-wrapper">
+                                <div class="table-row">
+                                    <div>Sparepart</div>
+                                    <div>Stok</div>
+                                    <div>Min</div>
+                                    <div>Status</div>
+                                </div>
+                                <div class="table-row">
+                                    <div><strong>Matic & Bebek</strong><br><span style="color: #999; font-size: 11px;">Aki GTZ-5 S</span></div>
+                                    <div><strong>2</strong></div>
+                                    <div>3</div>
+                                    <div><span class="badge badge-warning">Kritis</span></div>
+                                </div>
+                                <div class="table-row">
+                                    <div><strong>Vario 125</strong><br><span style="color: #999; font-size: 11px;">Aki GTZ-6 V</span></div>
+                                    <div><strong>2</strong></div>
+                                    <div>3</div>
+                                    <div><span class="badge badge-warning">Kritis</span></div>
+                                </div>
+                                <div class="table-row">
+                                    <div><strong>Mio sporty</strong><br><span style="color: #999; font-size: 11px;">As kick Selah 5TL</span></div>
+                                    <div><strong>5</strong></div>
+                                    <div>5</div>
+                                    <div><span class="badge badge-warning">Kritis</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="content-card">
+                            <div class="card-header">
+                                <div class="card-icon"></div>
+                                🛒 Transaksi Terbaru
+                            </div>
+                            <div class="table-wrapper">
+                                <div class="table-row">
+                                    <div>Sparepart</div>
+                                    <div>Qty</div>
+                                    <div colspan="2">Total</div>
+                                </div>
+                                <div class="table-row" style="color: #999;">
+                                    <div colspan="4" style="text-align: center; padding: 40px 0;">Belum ada transaksi hari ini</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <p class="caption">Gambar 3.2 Rancangan Antarmuka Dashboard</p>
+    </div>
+</body>
+</html>
